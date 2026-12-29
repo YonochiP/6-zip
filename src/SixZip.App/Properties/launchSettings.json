@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "SixZip.App (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "SixZip.App (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

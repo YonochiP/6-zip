@@ -1,0 +1,25 @@
+# Build output
+bin/
+obj/
+artifacts/
+*.binlog
+*.log
+
+# IDE / editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+
+# Signing material (never commit private keys or generated certificates)
+certs/
+*.pfx
+*.pvk
+*.key
+
+# Local developer helpers and test fixtures
+.devtools/
+TestResults/
+coverage*

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="SixZip.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="6Zip">
+
+    <Grid
+        x:Name="RootGrid"
+        AllowDrop="True"
+        DragOver="RootGrid_DragOver"
+        Drop="RootGrid_Drop">
+        <Grid.RowDefinitions>
+            <RowDefinition x:Name="TitleBarRow" Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Background layers -->
+        <Border
+            x:Name="BackdropFallbackBorder"
+            Grid.RowSpan="2"
+            Background="{ThemeResource AppFallbackBrush}"
+            IsHitTestVisible="False" />
+        <Image
+            x:Name="WallpaperImage"
+            Grid.RowSpan="2"
+            Stretch="UniformToFill"
+            Visibility="Collapsed"
+            IsHitTestVisible="False" />
+        <Border
+            x:Name="SolidLayer"
+            Grid.RowSpan="2"
+            Background="#1F2937"
+            Visibility="Collapsed"
+            IsHitTestVisible="False" />
+
+        <!-- Custom title bar drag region (sits behind the title bar content) -->
+        <Border
+            x:Name="TitleBarDragRegion"
+            Grid.Row="0"
+            Height="48"
+            Background="Transparent" />
+
+        <!-- Title bar content: logo + name on the left, navigation centered -->
+        <Grid x:Name="TitleBarContent" Grid.Row="0" Height="48">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel
+                Grid.Column="0"
+                Orientation="Horizontal"
+                Spacing="8"
+                Margin="16,0,0,0"
+                VerticalAlignment="Center"
+                IsHitTestVisible="False">
+                <Image Source="ms-appx:///Assets/AppLogo.png" Width="22" Height="22" />
+                <TextBlock Text="6Zip" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <SelectorBar
+                x:Name="NavBar"
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                SelectionChanged="NavBar_SelectionChanged">
+                <SelectorBar.Items>
+                    <SelectorBarItem x:Name="ArchiveNavItem" Text="压缩包" />
+                    <SelectorBarItem x:Name="HomeNavItem" Text="主页" />
+                    <SelectorBarItem x:Name="ToolsNavItem" Text="工具" />
+                </SelectorBar.Items>
+            </SelectorBar>
+        </Grid>
+
+        <!-- Active page -->
+        <Grid x:Name="PageHost" Grid.Row="1" />
+
+        <!-- Progress overlay (covers title bar and content) -->
+        <Grid
+            x:Name="ProgressOverlay"
+            Grid.RowSpan="2"
+            Visibility="Collapsed"
+            Background="#66000000">
+            <Border
+                Width="470"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="{ThemeResource AppSurfaceStrongBrush}"
+                BorderBrush="{ThemeResource AppCardStrokeBrush}"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="24">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Name="ProgressTitle" FontSize="18" FontWeight="SemiBold" />
+                    <TextBlock
+                        x:Name="ProgressFileText"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        FontSize="13"
+                        TextTrimming="CharacterEllipsis"
+                        MaxLines="1"
+                        Height="20" />
+                    <ProgressBar x:Name="ProgressBar" Minimum="0" Maximum="100" Value="0" />
+                    <Grid>
+                        <TextBlock
+                            x:Name="ProgressPercentText"
+                            VerticalAlignment="Center"
+                            FontSize="13"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <Button
+                            x:Name="ProgressCancelButton"
+                            Content="取消"
+                            HorizontalAlignment="Right"
+                            MinWidth="88"
+                            Click="ProgressCancelButton_Click" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
